@@ -6,10 +6,7 @@ struct Body;
 class SpringScene : public Scene
 {
 public:
-	SpringScene(const std::string& title, int width, int height, const Color& background = BLACK) : Scene(title, width, height, background)
-	{
-	}
-
+	
 	void Initialize() override;
 
 	void Update() override;
@@ -19,8 +16,17 @@ public:
 	void Draw() override;
 
 	void DrawGUI() override;
+	void PlaceBody();
+
+	static SpringScene* GetInstance();
+	static void InitializeInstance(const std::string& title, int width, int height, const Color& background = BLACK);
+	
 
 private:
 	Body* m_selected{ nullptr };
 	Body* m_connect{ nullptr };
+	static SpringScene* m_instance;
+	SpringScene(const std::string& title, int width, int height, const Color& background = BLACK) : Scene(title, width, height, background)
+	{
+	}
 };

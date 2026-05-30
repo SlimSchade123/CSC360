@@ -4,7 +4,6 @@
 #include "TrigonometryScene.h"
 #include "PolarScene.h"
 
-
 Scene* SceneFactory::CreateScene(const std::string& name, int width, int height)
 {
     if (name == "Vector")
@@ -13,7 +12,8 @@ Scene* SceneFactory::CreateScene(const std::string& name, int width, int height)
     }
     else if (name == "Spring")
     {
-        return new SpringScene(name, width, height);
+		SpringScene::InitializeInstance(name, width, height);
+		return SpringScene::GetInstance();
     }
     else if (name == "Trigonometry")
     {
