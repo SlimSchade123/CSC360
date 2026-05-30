@@ -8,6 +8,7 @@
 #include "Event.h"
 #include <iostream>
 
+SpringScene* SpringScene::m_instance = nullptr;
 
 void SpringScene::Initialize()
 {
@@ -39,6 +40,23 @@ void SpringScene::PlaceBody()
 	body->gravityScale = GUI::gravityScaleValue;
 
 	body->restitution = GUI::restitutionValue;
+}
+
+SpringScene* SpringScene::GetInstance()
+{
+	if (!m_instance)
+	{
+		InitializeInstance("Default", 1280, 720);
+	}
+	return m_instance;
+}
+
+void SpringScene::InitializeInstance(const std::string& title, int width, int height, const Color& background)
+{
+	if (!m_instance)
+	{
+		m_instance = new SpringScene(title, width, height, background);
+	}
 }
 
 void SpringScene::Update()
